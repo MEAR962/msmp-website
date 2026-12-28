@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10130f">
+  <meta name="description" content="MSMP is a public Java and Bedrock-compatible Minecraft server. Survive, earn Hardcore, and make your mark.">
+  <title>MSMP — Survive. Then risk it all.</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10130f;
+      --surface: #171b16;
+      --surface-raised: #1d231c;
+      --text: #f0eee5;
+      --muted: #a6aa9d;
+      --line: #343a30;
+      --green: #b5e36b;
+      --orange: #ff9e55;
+      --red: #ef7765;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { position: relative; isolation: isolate; margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+    body::before { position: fixed; z-index: -1; inset: 0; content: ""; pointer-events: none; opacity: .16; background-image: linear-gradient(rgba(181,227,107,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(181,227,107,.12) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(to bottom, #000, transparent 75%); }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar { position: sticky; z-index: 5; top: 0; border-bottom: 1px solid var(--line); background: rgba(16,19,15,.88); backdrop-filter: blur(14px); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 850; letter-spacing: .08em; }
+    .brand-mark { width: 28px; height: 28px; display: grid; place-items: center; color: var(--bg); background: var(--green); border-radius: 7px; font-size: 15px; }
+    .nav-links { display: flex; gap: 26px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover, .text-link:hover { color: var(--green); }
+    a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+    .eyebrow { color: var(--green); font: 700 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    .hero { position: relative; overflow: hidden; padding: 92px 0 80px; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 78% 25%, rgba(181,227,107,.09), transparent 38%); }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 60px; align-items: center; }
+    h1 { max-width: 740px; margin: 18px 0 22px; font-size: clamp(46px, 7vw, 82px); line-height: .99; letter-spacing: -.065em; }
+    h1 span { color: var(--green); }
+    .hero-copy { max-width: 590px; color: var(--muted); font-size: 18px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 18px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--text); text-decoration: none; font-size: 14px; font-weight: 750; cursor: pointer; transition: transform .15s ease, border-color .15s ease, background .15s ease; }
+    .button:hover { transform: translateY(-2px); border-color: var(--green); }
+    .button-primary { border-color: var(--green); background: var(--green); color: #151910; }
+    .button-primary:hover { background: #c7f287; }
+    .server-card { overflow: hidden; padding: 25px; background: rgba(23,27,22,.92); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 70px #0005; }
+    .world-art { display: block; height: 150px; margin: -25px -25px 22px; border-bottom: 1px solid var(--line); background: #18221a; }
+    .world-art svg { display: block; width: 100%; height: 100%; }
+    .server-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+    .server-card-top span:last-child { color: var(--green); font: 700 11px var(--mono); letter-spacing: .1em; }
+    .ip { display: block; margin: 8px 0 16px; font: 700 clamp(24px, 3vw, 34px) var(--mono); letter-spacing: -.06em; }
+    .copy-ip { width: 100%; }
+    .quick-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+    .fact { padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+    .fact small { display: block; color: var(--muted); font-size: 11px; }
+    .fact strong { display: block; margin-top: 3px; font-size: 13px; }
+    .section { padding: 82px 0; border-bottom: 1px solid var(--line); }
+    .section-heading { max-width: 670px; margin-bottom: 34px; }
+    h2 { margin: 9px 0 12px; font-size: clamp(30px, 4vw, 46px); line-height: 1.1; letter-spacing: -.045em; }
+    .section-heading p, .card p, .step p { color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; }
+    .card { min-height: 205px; padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+    .card:hover { transform: translateY(-3px); border-color: #58634c; background: var(--surface-raised); }
+    .card-icon { font: 700 12px var(--mono); color: var(--orange); }
+    .card h3 { margin: 25px 0 8px; font-size: 19px; }
+    .card p { margin: 0; font-size: 14px; }
+    .progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; counter-reset: phase; }
+    .step { position: relative; padding: 24px 28px 20px 0; border-top: 1px solid var(--line); counter-increment: phase; }
+    .step::before { content: "0" counter(phase); display: inline-block; margin-bottom: 16px; color: var(--green); font: 700 12px var(--mono); }
+    .step h3 { margin: 0 0 7px; }
+    .step p { margin: 0; font-size: 14px; }
+    .callout { display: flex; gap: 16px; padding: 20px; border: 1px solid #6a4935; border-radius: 10px; background: #221a15; }
+    .callout-mark { flex: 0 0 32px; width: 32px; height: 32px; display: grid; place-items: center; color: #1b130d; background: var(--orange); border-radius: 50%; font-weight: 900; }
+    .callout p { margin: 0; color: #d8c8b8; font-size: 14px; }
+    .callout strong { color: var(--text); }
+    .faq-list { max-width: 820px; border-top: 1px solid var(--line); }
+    .faq-list details { border-bottom: 1px solid var(--line); }
+    .faq-list summary { position: relative; padding: 19px 42px 19px 0; color: var(--text); font-weight: 750; cursor: pointer; list-style: none; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { position: absolute; right: 8px; color: var(--green); content: "+"; font: 700 22px/1 var(--mono); }
+    .faq-list details[open] summary::after { content: "−"; }
+    .faq-list details p { max-width: 680px; margin: -4px 0 20px; color: var(--muted); font-size: 14px; }
+    .report-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: start; }
+    .report-note { padding: 19px; margin-top: 22px; border-left: 2px solid var(--orange); background: var(--surface); color: var(--muted); font-size: 13px; }
+    form { display: grid; gap: 15px; }
+    label { display: grid; gap: 7px; color: var(--text); font-size: 13px; font-weight: 700; }
+    input, textarea { width: 100%; padding: 12px 13px; border: 1px solid var(--line); border-radius: 7px; outline: none; background: var(--surface); color: var(--text); }
+    input:focus, textarea:focus { border-color: var(--green); }
+    textarea { min-height: 100px; resize: vertical; }
+    .help { color: var(--muted); font-size: 12px; font-weight: 400; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .form-status { min-height: 22px; margin: 0; color: var(--green); font-size: 13px; }
+    .footer { padding: 26px 0 40px; color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; }
+    .text-link { color: var(--text); text-underline-offset: 3px; }
+    @media (max-width: 760px) {
+      .nav { min-height: 62px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 12px; }
+      .hero { padding: 65px 0 55px; }
+      .hero-grid, .report-layout { grid-template-columns: 1fr; gap: 34px; }
+      .hero-copy { font-size: 16px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: auto; }
+      .card h3 { margin-top: 15px; }
+      .section { padding: 62px 0; }
+      .world-art { height: 130px; }
+    }
+    @media (max-width: 460px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 11px; }
+      .progress { grid-template-columns: 1fr; }
+      .step { padding: 18px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="MSMP home"><span class="brand-mark">M</span> MSMP</a>
+      <div class="nav-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#rules">Rules</a>
+        <a href="#faq">FAQ</a>
+        <a href="#report">Report</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid wrap">
+        <div>
+          <div class="eyebrow">A different kind of survival</div>
+          <h1>Survive.<br>Then <span>risk it all.</span></h1>
+          <p class="hero-copy">Start in Survival. Put in six hours and step into Hardcore, where one death ends your run. No whitelist. No global chat. Just the world and whoever's close enough to hear you.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#join">Join the server <span aria-hidden="true">↗</span></a>
+            <a class="button" href="#how-it-works">See how it works</a>
+          </div>
+        </div>
+        <aside class="server-card" id="join" aria-label="Server connection details">
+          <div class="world-art" aria-hidden="true">
+            <svg viewBox="0 0 520 190" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#25382b"/>
+                  <stop offset="1" stop-color="#18221a"/>
+                </linearGradient>
+                <linearGradient id="water" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#638d70"/>
+                  <stop offset="1" stop-color="#355344"/>
+                </linearGradient>
+              </defs>
+              <rect width="520" height="190" fill="url(#sky)"/>
+              <circle cx="410" cy="45" r="22" fill="#b5e36b" opacity=".88"/>
+              <path d="M0 112h52V88h56V68h42v30h48v-18h64v34h50V91h48v21h52V80h60v36h48v74H0z" fill="#334a36"/>
+              <path d="M0 138h64v-22h64v18h62v-26h82v24h66v-16h74v22h52v52H0z" fill="#607348"/>
+              <path d="M0 157h94v-16h69v16h70v-18h76v20h84v-14h64v15h63v30H0z" fill="#344c37"/>
+              <path d="M206 139h76v-13h52v15h62v19h-63v-7h-63v9h-64z" fill="url(#water)"/>
+              <path d="M316 112h12V84h10V68h10v16h10v28h12v22h-54z" fill="#69563d"/>
+              <path d="M299 80h27V60h34v20h19v28h-80zM307 55h20V40h30v15h19v23h-69z" fill="#8bb05b"/>
+              <path d="M304 57h23V43h30v14h15v20h-68z" fill="#a8cf68"/>
+              <g fill="#e8f2cf" opacity=".8">
+                <rect x="62" y="38" width="3" height="3"/><rect x="116" y="24" width="2" height="2"/>
+                <rect x="222" y="48" width="3" height="3"/><rect x="486" y="30" width="2" height="2"/>
+              </g>
+            </svg>
+          </div>
+          <div class="server-card-top"><span class="eyebrow">Server address</span><span>● OPEN TO JOIN</span></div>
+          <code class="ip">msmp.club</code>
+          <button class="button button-primary copy-ip" type="button" id="copy-ip">Copy server address</button>
+          <div class="quick-facts">
+            <div class="fact"><small>Edition</small><strong>Java + Bedrock</strong></div>
+            <div class="fact"><small>Whitelist</small><strong>Open to everyone</strong></div>
+            <div class="fact"><small>Voice</small><strong>Simple Voice Chat</strong></div>
+            <div class="fact"><small>Network</small><strong>Texas tunnel</strong></div>
+          </div>
+          <p class="form-status" id="copy-status" aria-live="polite"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">Your run, your risk</div>
+          <h2>Six hours changes everything.</h2>
+          <p>Everyone starts in Survival. Play for six total hours on the server and you move to Hardcore. From there, every fight has a different kind of consequence.</p>
+        </div>
+        <div class="progress">
+          <article class="step"><h3>Enter Survival</h3><p>Join the public server and get your bearings. Survival players can fight one another.</p></article>
+          <article class="step"><h3>Earn Hardcore</h3><p>After six total hours of play time, your mode changes to Hardcore.</p></article>
+          <article class="step"><h3>Protect your run</h3><p>Hardcore players can fight anyone. If you die in Hardcore, you are IP-banned from the server.</p></article>
+        </div>
+        <div class="callout" style="margin-top:28px">
+          <span class="callout-mark" aria-hidden="true">!</span>
+          <p><strong>Combat is not symmetrical.</strong> Survival players cannot damage Hardcore players. Hardcore players can damage Survival and other Hardcore players; Survival players can damage other Survival players.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rules">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">Know before you join</div>
+          <h2>Local world. Real people.</h2>
+          <p>MSMP is anarchy-style survival with a community-enforced rule against hacking. Read the quirks before your first encounter.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="card-icon">01 / NO GLOBAL CHAT</div><h3>Chat stays close</h3><p>There is no in-game chat, including private messages like <code>/msg</code>. Use Simple Voice Chat to talk with nearby players.</p></article>
+          <article class="card"><div class="card-icon">02 / PROXIMITY EVENTS</div><h3>Nearby only</h3><p>Join, leave, death, and advancement messages are shown only to players within render distance of the player responsible for the message.</p></article>
+          <article class="card"><div class="card-icon">03 / COMMUNITY ENFORCED</div><h3>No active anti-cheat</h3><p>There is no active anti-cheat. If you suspect someone is hacking, collect clear evidence and report it for review. Confirmed hackers are IP-banned.</p></article>
+          <article class="card"><div class="card-icon">04 / HIDDEN IDENTITY</div><h3>Stay unseen</h3><p>When an invisible player gets a kill or dies, their username is hidden in the chat message. Player name tags can’t be seen through walls.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">Before you jump in</div>
+          <h2>Good to know.</h2>
+          <p>A few quick answers to help you find your footing.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Can I join from Java or Bedrock?</summary>
+            <p>Yes. MSMP supports both Java and Bedrock players. The server address is <code>msmp.club</code>.</p>
+          </details>
+          <details>
+            <summary>Do I need to apply or get whitelisted?</summary>
+            <p>No. The server is open to join—connect and start in Survival.</p>
+          </details>
+          <details>
+            <summary>How do I talk with other players?</summary>
+            <p>There is no global text chat or private messaging. Use Simple Voice Chat to speak with players nearby.</p>
+          </details>
+          <details>
+            <summary>What happens when I reach Hardcore?</summary>
+            <p>After six total hours of play time, you move from Survival to Hardcore. If you die in Hardcore, you are IP-banned from the server.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="report">
+      <div class="wrap report-layout">
+        <div>
+          <div class="eyebrow">Keep it fair</div>
+          <h2>See suspected cheating?</h2>
+          <p style="color:var(--muted)">Good reports help the community make informed decisions. Include a player name, when it happened, and unedited video or other clear evidence.</p>
+          <div class="report-note">Do not include anyone's IP address, real name, or other private information. A report is an allegation, not proof; let staff review the evidence.</div>
+        </div>
+        <div>
+          <form id="report-form">
+            <label>Player name <input name="player" autocomplete="off" required maxlength="40" placeholder="Minecraft username"></label>
+            <label>When did it happen? <input name="when" required maxlength="100" placeholder="Date, time, and timezone if known"></label>
+            <label>Evidence link <span class="help">Use a viewable clip or screenshot link; do not upload private information.</span><input name="evidence" type="url" required placeholder="https://..."></label>
+            <label>What did you observe? <textarea name="details" required maxlength="1200" placeholder="Describe what happened and why it looks suspicious."></textarea></label>
+            <div class="form-actions">
+              <button class="button button-primary" type="submit">Submit report</button>
+            </div>
+            <p class="form-status" id="report-status" role="status" aria-live="polite">Reports are sent to MSMP staff through FormSubmit.co. Do not include private information.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner wrap"><span>MSMP · Minecraft community server</span><span>Server: <a class="text-link" href="https://msmp.club">msmp.club</a> · Website: www.msmp.club</span></div>
+  </footer>
+
+  <script>
+    const copyIpButton = document.querySelector('#copy-ip');
+    const copyStatus = document.querySelector('#copy-status');
+    copyIpButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('msmp.club');
+        copyStatus.textContent = 'Server address copied.';
+      } catch {
+        copyStatus.textContent = 'Copy was blocked by your browser. Select msmp.club above to copy it manually.';
+      }
+    });
+
+    const reportForm = document.querySelector('#report-form');
+    const reportStatus = document.querySelector('#report-status');
+    const reportSubmitButton = reportForm.querySelector('button[type="submit"]');
+    reportForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!reportForm.reportValidity()) return;
+      const fields = new FormData(reportForm);
+      const report = {
+        _subject: `MSMP suspected cheating report: ${fields.get('player').trim()}`,
+        _template: 'table',
+        _captcha: 'false',
+        Player: fields.get('player').trim(),
+        'When it happened': fields.get('when').trim(),
+        'Evidence link': fields.get('evidence').trim(),
+        'What was observed': fields.get('details').trim()
+      };
+      reportSubmitButton.disabled = true;
+      reportSubmitButton.textContent = 'Sending…';
+      reportStatus.textContent = 'Sending your report…';
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/taksingmear962@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(report)
+        });
+        const result = await response.json();
+        if (!response.ok || (result.success !== 'true' && result.success !== true)) {
+          throw new Error(result.message || 'The email service could not accept the report.');
+        }
+        reportForm.reset();
+        reportStatus.textContent = 'Your report has been submitted. The case will be reviewed and taken care of by the staff team.';
+      } catch (error) {
+        reportStatus.textContent = error instanceof Error
+          ? `We could not send your report. ${error.message} Please try again later.`
+          : 'We could not send your report. Please try again later.';
+      } finally {
+        reportSubmitButton.disabled = false;
+        reportSubmitButton.textContent = 'Submit report';
+      }
+    });
+  </script>
+</body>
+</html>
